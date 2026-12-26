@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bali’Zen : apprends le balisong avec un trainer. Liste de tricks, arbre de progression, combos et journal d’entraînement.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦋</text></svg>">
+<title>Bali’Zen</title>
+<meta name="claude:search" content="Liste de tricks de balisong (couteau papillon d’entraînement) classés par familles. On coche ce qu’on maîtrise, le site propose quoi apprendre ensuite et renvoie vers des tutos YouTube. Page animée avec progression.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#111318;--soft:#6b7280;--a:#4f46e5;--on:#fff;--line:#0000000d;--sh:0 1px 2px #0000000a,0 4px 16px #0000000a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0f13;--card:#17191f;--ink:#f3f4f6;--soft:#969ca8;--a:#8b85ff;--on:#0e0f13;--line:#ffffff12;--sh:0 4px 20px #0006}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0f13;--card:#17191f;--ink:#f3f4f6;--soft:#969ca8;--a:#8b85ff;--on:#0e0f13;--line:#ffffff12;--sh:0 4px 20px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.top div{max-width:1040px;margin:auto;padding:16px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.top strong{margin-right:auto}
+.top a{color:var(--soft);transition:color .2s}.top a:hover{color:var(--ink)}
+main{max-width:1040px;margin:auto;padding:0 24px 80px}
+header{padding:72px 0 40px}header p{color:var(--soft);font-size:1.1rem;max-width:52ch;margin:16px 0 32px}
+h1{font-size:clamp(2.4rem,8vw,4rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:0}
+h2{font-size:1.5rem;letter-spacing:-.025em;margin:56px 0 20px}h3{font-size:1.15rem;letter-spacing:-.02em;margin:0 0 16px}
+a{color:var(--a);text-decoration:none;font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}.bar b{display:block;height:100%;width:0;background:var(--a);transition:width .6s}
+#count,#streak{color:var(--soft)}
+.next{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:32px;margin:0 0 32px}
+.next .t{background:var(--bg);box-shadow:none}
+#daily>div{padding:12px 0;border-bottom:1px solid var(--line)}#daily .f{margin-left:8px;padding:4px 12px}
+#badges{display:flex;flex-wrap:wrap;gap:8px}#badges>div{background:var(--bg);padding:6px 14px;border-radius:99px;font-size:.85rem}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:56px}
+.tool{font:inherit;color:var(--ink);background:var(--card);border:0;border-radius:10px;box-shadow:var(--sh);padding:11px 14px}#q{flex:1;min-width:220px}
+button.f{font:500 .85rem Inter,sans-serif;background:var(--card);color:var(--ink);border:0;border-radius:10px;box-shadow:var(--sh);padding:9px 16px;cursor:pointer;transition:transform .15s,filter .15s}
+button.f:hover{transform:translateY(-1px);filter:brightness(.96)}
+button.f[aria-pressed=true],#train,#rand{background:var(--a);color:var(--on)}
+#nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.t{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:24px;transition:transform .2s,box-shadow .2s;animation:in .4s backwards}
+.t:hover{transform:translateY(-4px);box-shadow:0 12px 32px #0000001f}
+.t.ok{outline:2px solid var(--a)}
+.t label{display:flex;gap:12px;align-items:center;font-weight:600;font-size:1.05rem;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--a);flex:none}
+.t small{display:block;color:var(--soft);margin:10px 0 16px;font-size:.85rem}
+.t div{display:flex;gap:8px;margin-top:16px!important}.t div .f{background:var(--bg);box-shadow:none}.t div .f[aria-pressed=true]{background:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.c{position:fixed;width:8px;height:12px;pointer-events:none;animation:boom .9s ease-out forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(600deg);opacity:0}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:560px){.next{padding:20px}header{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+details{padding:12px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600}.t details{border:0;padding:12px 0 0;font-size:.85rem}
+textarea{width:100%;min-height:70px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.spin main{animation:spin 1s}@keyframes spin{to{transform:rotate(360deg)}}.spin{overflow-x:hidden}
+#egg{position:fixed;left:50%;bottom:env(safe-area-inset-bottom,0px);transform:translate(-50%,-24px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;width:max-content;max-width:90%;z-index:9}#egg:empty{display:none}
+.liste .grid{grid-template-columns:1fr;gap:8px}.liste .t{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px;border-radius:10px}
+.liste .t>label{flex:1;min-width:200px}.liste .t>small{margin:0;flex:1;min-width:180px}.liste .t>div{margin:0!important}.liste .t>details{flex-basis:100%;padding:0}.liste .t:hover{transform:none}
+.scroll{overflow:auto;max-height:420px}.tree ul{list-style:none;margin:0 0 0 8px;padding:0 0 0 18px;border-left:2px solid var(--line)}.tree li{margin:6px 0;white-space:nowrap}
+.tree span{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--bg);color:var(--soft)}.tree span.go{color:var(--ink);outline:2px dashed var(--a)}.tree span.ok{background:var(--a);color:var(--on)}
+.chart{display:flex;gap:4px;align-items:flex-end;height:90px;margin:12px 0}.chart i{flex:1;background:var(--a);border-radius:4px 4px 0 0;min-height:3px}
+.fly{position:fixed;top:-40px;font-size:24px;pointer-events:none;animation:fly 3s linear forwards}@keyframes fly{to{transform:translateY(110vh) rotate(300deg)}}
+.top div{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}footer{color:var(--soft);font-size:.85rem;margin-top:48px}
+</style>
+</head>
+<body>
+<div class="top"><div><strong id="logo">Bali’Zen</strong><a href="#objectifs">Objectifs</a><a href="#tricks">Tricks</a><a href="#guide">Guide</a><a href="#youtubeurs">YouTube</a><a href="#reglages">Réglages</a><a href="#sauvegarde">Sauvegarde</a><a href="https://nabalis.com" target="_blank" rel="noopener">Nabalis</a></div></div>
+<main>
+<header>
+<h1>Progresse trick après trick.</h1>
+<p>Coche ce que tu maîtrises, on te propose la suite. Entraîne-toi avec un <strong>trainer</strong> (lame non affûtée).</p>
+<div class="bar"><b id="prog"></b></div><div id="count" aria-live="polite"></div>
+</header>
+<section class="next" id="arbre"><h3>Arbre de progression</h3><p>Plein : maîtrisé. Pointillés : débloqué. Gris : à débloquer.</p><div class="scroll tree" id="tree"></div></section>
+<section class="next" id="combo"><h3>Créateur de combos</h3><select class="tool" id="len" aria-label="Longueur"><option value="3">3 tricks</option><option value="4">4 tricks</option><option value="5">5 tricks</option></select> <button class="f" id="gen">Générer un combo</button> <button class="f" id="win">Combo réussi</button><p id="cout" aria-live="polite"></p></section>
+<section class="next" id="journal"><h3>Journal d’entraînement</h3><p id="visits"></p><div class="chart" id="chart" aria-label="Tricks appris sur 14 jours"></div><div id="hist"></div><p id="eggs"></p></section>
+<section class="next" id="guide"><h3>Bien débuter</h3><details><summary>Choisir son premier balisong</summary><p>Prends un <strong>trainer</strong> (lame non affûtée, sans pointe). Vérifie que les vis sont bien serrées avant chaque séance.</p></details><details><summary>Le vocabulaire</summary><p><strong>Safe handle</strong> : le manche côté dos de la lame. <strong>Bite handle</strong> : le manche côté tranchant. <strong>Latch</strong> : le loquet qui tient les manches fermés.</p></details><details><summary>Apprendre un trick</summary><p>Regarde la vidéo en entier, découpe en 2 ou 3 étapes, répète lentement au-dessus d’un lit ou d’un tapis, puis accélère. Fais une pause si tes doigts ou ton poignet font mal.</p></details><details><summary>La loi en France</summary><p>Le balisong est classé en catégorie D : port et transport hors de chez soi interdits sans motif légitime, et vente encadrée, réservée aux majeurs. Pour un trainer, les règles peuvent être moins claires : reste chez toi avec et vérifie sur <a href="https://www.service-public.gouv.fr" target="_blank" rel="noopener">service-public.gouv.fr</a>.</p></details></section>
+<section class="next" id="youtubeurs"><h3>Youtubeurs conseillés</h3><p><a href="https://www.youtube.com/playlist?list=PLAGB7GzprzAvonIwxkCNlUQc0wYdgF_o4" target="_blank" rel="noopener">Will Hirsch</a> : des tutos, des premiers tricks aux fans.</p><p><a href="https://www.youtube.com/@balitutor523" target="_blank" rel="noopener">BaliTutor</a> : une chaîne pour débutants comme pour avancés.</p><p><a href="https://www.youtube.com/channel/UCRhCfIFv3dCVX06c3ocZG_g" target="_blank" rel="noopener">Beginner Bali Flips</a> : des tricks courts, au trainer.</p></section>
+<section class="next" id="reglages"><h3>Réglages</h3><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><label>Couleur <input type="color" id="sc" value="#4f46e5"></label><label>Thème <select class="tool" id="sth"><option value="">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label><label>Texte <select class="tool" id="sz"><option value="0.9">Petit</option><option value="1">Normal</option><option value="1.15">Grand</option><option value="1.3">Très grand</option></select></label><label>Affichage <select class="tool" id="sv"><option value="">Cases</option><option value="liste">Liste</option></select></label><button class="f" id="sr">Style d’origine</button></div></section>
+<div class="tools" id="tricks"><input class="tool" id="q" type="search" placeholder="Chercher un trick" aria-label="Chercher un trick"><select class="tool" id="lvl" aria-label="Difficulté"><option value="0">Toute difficulté</option><option value="1">★</option><option value="2">★★</option><option value="3">★★★</option><option value="4">★★★★</option></select><select class="tool" id="st" aria-label="Statut"><option value="">Tous</option><option value="todo">À apprendre</option><option value="wip">En cours</option><option value="fav">Favoris</option><option value="ok">Maîtrisés</option></select><button class="f" id="rand">Trick au hasard</button></div>
+<section class="next"><h3>À apprendre ensuite</h3><div class="grid" id="next" style="margin-top:10px"></div></section>
+<section class="next" id="objectifs"><h3>Achievements</h3><p id="streak"></p><div id="daily"></div><p><button class="f" id="train">Lancer le chrono 10 min</button></p><div id="badges"></div></section>
+<nav id="nav"></nav>
+<div id="list"></div>
+<section class="next" id="sauvegarde" style="margin-top:56px"><h3>Sauvegarde</h3><p>Ta progression reste dans ce navigateur. Copie le code pour la garder ou la mettre sur un autre appareil.</p><textarea id="code" aria-label="Code de sauvegarde"></textarea><button class="f" id="exp">Créer mon code</button> <button class="f" id="imp">Restaurer depuis le code</button><p id="msg" aria-live="polite"></p></section>
+<p><button class="f" id="reset">Remettre à zéro</button></p>
+<footer><p>Bali’Zen est un projet de passionné. Entraîne-toi avec un trainer, chez toi, à distance des autres. Le port d’un balisong dehors est interdit en France sans motif légitime.</p><p>Ta progression reste dans ton navigateur.</p></footer>
+</main>
+<button class="f" id="up">Haut de page</button>
+<div id="egg" role="status"></div>
+<script>
+// [id, nom, difficulté 1-4, description, prérequis]
+const F={
+"Les bases":[["open","Basic opening",1,"L’ouverture de base, en tenant le safe handle.",[]],["close","Basic closing",1,"Refermer proprement et en contrôle.",["open"]],["grip","Reverse grip opening",1,"Ouvrir en prise inversée.",["open"]],["twirl","Twirl opening",1,"Une ouverture avec une rotation du handle.",["open","close"]]],
+"Rollovers":[["index","Index rollover",2,"Le handle roule par-dessus l’index.",["twirl"]],["revroll","Reverse rollover",2,"Le rollover dans l’autre sens.",["index"]],["zen","Zen rollover",2,"Un rollover fluide, très utilisé en combo.",["index"]],["full","Full rollover (ladder)",3,"Le couteau traverse les doigts un par un.",["index","revroll"]]],
+"Fans":[["vfan","Vertical fan",2,"Rotation en éventail dans le plan vertical.",["twirl"]],["hfan","Horizontal fan",2,"Le fan à plat.",["vfan"]],["helix","Helix",3,"Rotation continue autour du pouce et des doigts.",["vfan","index"]]],
+"Combos":[["y2k","Y2K",2,"Le classique à connaître, avec rebond.",["twirl","close"]],["y2kr","Y2K rollover",3,"Un Y2K enchaîné avec un rollover.",["y2k","index"]],["chop","Choppers",2,"Des rebonds rapides et répétitifs.",["y2k"]]],
+"Chaplins":[["thumb","Thumb chaplin",3,"Le couteau tourne autour du pouce.",["index","y2k"]],["chap","Index chaplin",3,"La rotation autour de l’index.",["thumb"]]],
+"Aériens":[["aer","Basic aerial",3,"Premier lancer : un tour puis rattrapage.",["y2k","vfan"]],["behind","Behind the back aerial",4,"Lancer dans le dos.",["aer"]],["ice","Ice pick aerial",4,"Aérien rattrapé en prise ice pick.",["aer","grip"]]]};
+F["Les bases"].push(...[['x0_0', 'Latch check', 1, 'Variante à travailler lentement.', ['open']], ['x0_1', 'Safe handle drill', 1, 'Variante à travailler lentement.', ['open']], ['x0_2', 'Ice pick opening', 1, 'Variante à travailler lentement.', ['open']], ['x0_3', 'Wrist pass', 2, 'Variante à travailler lentement.', ['open']], ['x0_4', 'Latch drop', 1, 'Variante à travailler lentement.', ['open']], ['x0_5', 'Ice pick closing', 2, 'Variante à travailler lentement.', ['open']], ['x0_6', 'Reverse grip closing', 1, 'Variante à travailler lentement.', ['open']], ['x0_7', 'Snap opening', 2, 'Variante à travailler lentement.', ['open']]]);
+F["Rollovers"].push(...[['x1_0', 'Middle rollover', 2, 'Variante à travailler lentement.', ['index']], ['x1_1', 'Ring rollover', 3, 'Variante à travailler lentement.', ['index']], ['x1_2', 'Pinky rollover', 3, 'Variante à travailler lentement.', ['index']], ['x1_3', 'Thumb rollover', 2, 'Variante à travailler lentement.', ['index']], ['x1_4', 'Double rollover', 2, 'Variante à travailler lentement.', ['index']], ['x1_5', 'Reverse ladder', 3, 'Variante à travailler lentement.', ['index']], ['x1_6', 'Continuous index rollover', 3, 'Variante à travailler lentement.', ['index']], ['x1_7', 'Scissor rollover', 3, 'Variante à travailler lentement.', ['index']], ['x1_8', 'Infinity rollover', 4, 'Variante à travailler lentement.', ['index']]]);
+F["Fans"].push(...[['x2_0', 'Reverse vertical fan', 2, 'Variante à travailler lentement.', ['vfan']], ['x2_1', 'Reverse horizontal fan', 3, 'Variante à travailler lentement.', ['vfan']], ['x2_2', 'Double fan', 2, 'Variante à travailler lentement.', ['vfan']], ['x2_3', 'Ice pick fan', 2, 'Variante à travailler lentement.', ['vfan']], ['x2_4', 'Wrist fan', 2, 'Variante à travailler lentement.', ['vfan']], ['x2_5', 'Behind the back fan', 3, 'Variante à travailler lentement.', ['vfan']], ['x2_6', 'Reverse helix', 4, 'Variante à travailler lentement.', ['vfan']], ['x2_7', 'Double helix', 4, 'Variante à travailler lentement.', ['vfan']]]);
+F["Combos"].push(...[['x3_0', 'Reverse Y2K', 3, 'Variante à travailler lentement.', ['y2k']], ['x3_1', 'Double Y2K', 3, 'Variante à travailler lentement.', ['y2k']], ['x3_2', 'Behind the back Y2K', 4, 'Variante à travailler lentement.', ['y2k']], ['x3_3', 'Ice pick Y2K', 3, 'Variante à travailler lentement.', ['y2k']], ['x3_4', 'Chopper to fan', 3, 'Variante à travailler lentement.', ['y2k']], ['x3_5', 'Y2K to aerial', 4, 'Variante à travailler lentement.', ['y2k']], ['x3_6', 'Rollover to fan', 3, 'Variante à travailler lentement.', ['y2k']], ['x3_7', 'Twirl to Y2K', 2, 'Variante à travailler lentement.', ['y2k']]]);
+F["Chaplins"].push(...[['x4_0', 'Middle chaplin', 3, 'Variante à travailler lentement.', ['thumb']], ['x4_1', 'Ring chaplin', 4, 'Variante à travailler lentement.', ['thumb']], ['x4_2', 'Pinky chaplin', 4, 'Variante à travailler lentement.', ['thumb']], ['x4_3', 'Reverse thumb chaplin', 3, 'Variante à travailler lentement.', ['thumb']], ['x4_4', 'Reverse index chaplin', 4, 'Variante à travailler lentement.', ['thumb']], ['x4_5', 'Double chaplin', 4, 'Variante à travailler lentement.', ['thumb']], ['x4_6', 'Chaplin to rollover', 4, 'Variante à travailler lentement.', ['thumb']]]);
+F["Aériens"].push(...[['x5_0', 'Reverse aerial', 4, 'Variante à travailler lentement.', ['aer']], ['x5_1', 'Double aerial', 4, 'Variante à travailler lentement.', ['aer']], ['x5_2', 'Chaplin aerial', 4, 'Variante à travailler lentement.', ['aer']], ['x5_3', 'Rollover aerial', 4, 'Variante à travailler lentement.', ['aer']], ['x5_4', 'Fan aerial', 4, 'Variante à travailler lentement.', ['aer']], ['x5_5', 'Y2K aerial', 4, 'Variante à travailler lentement.', ['aer']], ['x5_6', 'Under the leg aerial', 4, 'Variante à travailler lentement.', ['aer']]]);
+F["Rollovers"].push(...[['n0_0', 'Double rollout', 2, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n0_1', 'Figure 8', 3, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n0_2', 'Zen ladder', 4, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n0_3', 'Y2K thumb rollover', 2, 'Décompose le mouvement, puis enchaîne.', ['index']]]);
+F["Combos"].push(...[['n1_0', 'Behind the 8 ball', 3, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n1_1', 'Reverse behind the 8 ball', 4, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n1_2', 'Zen behind the 8 ball', 4, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n1_3', 'Blender', 3, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n1_4', 'Cherry picker', 3, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n1_5', 'Orbit', 3, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n1_6', 'Chadder', 4, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n1_7', 'Sidewinder', 3, 'Décompose le mouvement, puis enchaîne.', ['index']], ['n1_8', 'Full twirl', 2, 'Décompose le mouvement, puis enchaîne.', ['index']]]);
+F["Chaplins"].push(...[['n2_0', 'Zero gravity chaplin', 4, 'Décompose le mouvement, puis enchaîne.', ['thumb']]]);
+F["Aériens"].push(...[['n3_0', 'Power aerial', 4, 'Décompose le mouvement, puis enchaîne.', ['aer']], ['n3_1', 'Scissor aerial', 4, 'Décompose le mouvement, puis enchaîne.', ['aer']]]);
+const all=Object.values(F).flat(),$=i=>document.getElementById(i);
+let done=new Set(),filter="Tout";
+try{done=new Set(JSON.parse(localStorage.getItem("bali")||"[]"))}catch(e){}
+const name=id=>all.find(t=>t[0]===id)[1];
+function card([id,n,d,desc,req],i){
+ const miss=req.filter(r=>!done.has(r)).map(name);
+ return `<div class="t ${done.has(id)?"ok":""}" style="animation-delay:${i*50}ms"><label><input type="checkbox" data-id="${id}" ${done.has(id)?"checked":""}>${n}</label><small>${"★".repeat(d)}${"☆".repeat(4-d)} ${desc}${miss.length?"<br>Avant : "+miss.join(", "):""}</small><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("balisong "+n+" tutorial")}">Voir les tutos YouTube</a><div style="margin-top:8px"><button class="f" data-k="fav" data-t="${id}" aria-pressed="${fav.has(id)}">Favori</button> <button class="f" data-k="wip" data-t="${id}" aria-pressed="${wip.has(id)}">En cours</button></div><details><summary>Mes notes</summary><textarea data-note="${id}" aria-label="Notes">${esc(notes[id]||"")}</textarea></details></div>`}
+const day=(d=new Date())=>d.toLocaleDateString("fr-CA");
+let log={};try{log=JSON.parse(localStorage.getItem("bali-days")||"{}")}catch(e){}
+const today=()=>log[day()]||(log[day()]={new:[],train:false,rev:false});
+const full=k=>log[k]&&log[k].new.length&&log[k].train&&log[k].rev;
+function achievements(){
+ const t=today(),pool=all.filter(x=>done.has(x[0])),r=pool.length?pool[new Date().getDate()%pool.length][1]:"Basic opening";
+ const row=(ok,txt)=>`<div>${ok?"✅":"⬜"} ${txt}</div>`;
+ $("daily").innerHTML=row(t.new.length,"Cocher 1 nouveau trick")+row(t.train,"Pratiquer 10 minutes")+row(t.rev,`Réviser : ${r} <button class="f" id="rev">Fait</button>`);
+ let d=new Date(),n=0;if(!full(day(d)))d.setDate(d.getDate()-1);while(full(day(d))){n++;d.setDate(d.getDate()-1)}
+ $("streak").textContent=`Objectifs du jour. Série : ${n} jour(s) d’affilée`;
+ const c=done.size;
+ $("badges").innerHTML=[[1,"Premier flip"],[5,"Apprenti"],[15,"Habitué"],[30,"Flipper confirmé"],[50,"Expert"],[all.length,"Légende"]].map(([m,l])=>`<div>${c>=m?"🏅":"🔒"} ${l} (${m} tricks)</div>`).join("")}
+const keep=()=>{try{localStorage.setItem("bali-days",JSON.stringify(log))}catch(e){}};
+let timer;$("train").onclick=e=>{const b=e.target;if(timer){clearInterval(timer);timer=0;b.textContent="Lancer le chrono 10 min";return}const end=Date.now()+600000;timer=setInterval(()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));b.textContent=`Arrêter (${Math.floor(r/60)}:${String(r%60).padStart(2,"0")})`;if(!r){clearInterval(timer);timer=0;today().train=true;keep();achievements();b.textContent="10 minutes validées"}},250)};
+let fav=new Set(),wip=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("bali-fav")||"[]"));wip=new Set(JSON.parse(localStorage.getItem("bali-wip")||"[]"))}catch(e){}
+document.addEventListener("click",e=>{const k=e.target.dataset.k;if(!k)return;const set=k==="fav"?fav:wip,id=e.target.dataset.t;set.has(id)?set.delete(id):set.add(id);try{localStorage.setItem("bali-"+k,JSON.stringify([...set]))}catch(x){}render()});
+const keepIt=t=>{const q=$("q").value.toLowerCase(),l=+$("lvl").value,v=$("st").value;return t[1].toLowerCase().includes(q)&&(!l||t[2]===l)&&(!v||(v==="ok"?done.has(t[0]):v==="todo"?!done.has(t[0]):(v==="fav"?fav:wip).has(t[0])))};
+$("q").oninput=$("lvl").onchange=$("st").onchange=()=>render();
+$("rand").onclick=()=>{const p=all.filter(t=>!done.has(t[0]));if(!p.length)return;filter="Tout";$("lvl").value="0";$("st").value="";$("q").value=p[Math.random()*p.length|0][1];render();$("list").scrollIntoView({behavior:"smooth"})};
+$("daily").onclick=e=>{if(e.target.id==="rev"){today().rev=true;keep();achievements()}};
+let notes={};try{notes=JSON.parse(localStorage.getItem("bali-notes")||"{}")}catch(e){}
+const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.addEventListener("input",e=>{const id=e.target.dataset.note;if(!id)return;notes[id]=e.target.value;try{localStorage.setItem("bali-notes",JSON.stringify(notes))}catch(x){}});
+const KEYS=["bali","bali-days","bali-fav","bali-wip","bali-notes","bali-style"];
+$("exp").onclick=()=>{try{$("code").value=JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)])));$("code").select();$("msg").textContent="Copie ce code et garde-le."}catch(e){$("msg").textContent="La sauvegarde est bloquée par ce navigateur."}};
+$("imp").onclick=()=>{try{const o=JSON.parse($("code").value),v=KEYS.filter(k=>typeof o[k]==="string");if(!v.length)throw 0;v.forEach(k=>{JSON.parse(o[k]);localStorage.setItem(k,o[k])});location.reload()}catch(e){$("msg").textContent="Code invalide : colle le code complet puis réessaie."}};
+function render(){
+ achievements();
+ $("list").innerHTML=Object.entries(F).filter(([f])=>filter==="Tout"||f===filter).filter(([f,l])=>l.some(keepIt)).map(([f,l])=>`<h2>${f} (${l.filter(t=>done.has(t[0])).length}/${l.length})</h2><div class="grid">${l.filter(keepIt).map(card).join("")}</div>`).join("")||"Aucun trick trouvé.";
+ const nx=all.filter(t=>!done.has(t[0])&&t[4].every(r=>done.has(r))).sort((a,b)=>a[2]-b[2]).slice(0,3);
+ $("next").innerHTML=nx.map(card).join("")||"Tout est coché, bravo !";
+ const n=all.filter(t=>done.has(t[0])).length;
+ $("prog").style.width=n/all.length*100+"%";$("count").textContent=`${n} / ${all.length} tricks maîtrisés. Niveau ${1+(all.reduce((x,t)=>x+(done.has(t[0])?t[2]*10:0),0)/100|0)} (${all.reduce((x,t)=>x+(done.has(t[0])?t[2]*10:0),0)} XP)`;
+ $("nav").innerHTML=["Tout",...Object.keys(F)].map(f=>`<button class="f" aria-pressed="${f===filter}">${f}</button>`).join("")}
+function save(){try{localStorage.setItem("bali",JSON.stringify([...done]))}catch(e){}}
+function boom(x,y){for(let i=0;i<24;i++){const c=document.createElement("i");c.className="c";c.style.cssText=`left:${x}px;top:${y}px;background:var(--a);--x:${Math.random()*240-120}px;--y:${Math.random()*240-140}px`;document.body.append(c);setTimeout(()=>c.remove(),900)}}
+document.addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;const r=e.target.getBoundingClientRect();if(e.target.checked){done.add(id);today().new.push(id);keep();boom(r.x,r.y)}else{done.delete(id);today().new=today().new.filter(x=>x!==id);keep()}save();const y=scrollY;render();scrollTo(0,y)});
+$("nav").onclick=e=>{if(e.target.matches("button")){filter=e.target.textContent;render()}};
+let armed=false;$("reset").onclick=e=>{if(!armed){armed=true;e.target.textContent="Cliquer encore pour confirmer";return}armed=false;e.target.textContent="Remettre à zéro";done.clear();save();render()};
+render();
+let eggT,clicks=0,typed="";
+function egg(m){$("egg").textContent=m;boom(innerWidth/2,innerHeight/2);clearTimeout(eggT);eggT=setTimeout(()=>$("egg").textContent="",3500)}
+$("logo").onclick=()=>{if(++clicks%5===0)egg("Mode zen activé. Respire, puis flippe.")};
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;typed=(typed+e.key.toLowerCase()).slice(-4);if(typed==="flip"){document.body.classList.add("spin");setTimeout(()=>document.body.classList.remove("spin"),1000);egg("Full page rollover !")}});
+$("q").addEventListener("input",e=>{const v=e.target.value.trim().toLowerCase();if(v==="8ball")egg("La boule 8 te regarde. Travaille tes rollovers.");if(v==="aie")egg("Un pansement virtuel pour toi. Fais une pause.")});
+let st={};try{st=JSON.parse(localStorage.getItem("bali-style")||"{}")}catch(e){}
+const hostTheme=document.documentElement.dataset.theme;
+function style(){const R=document.documentElement,c=/^#[0-9a-f]{6}$/i.test(st.c)?st.c:"";
+ if(c){const n=parseInt(c.slice(1),16),l=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255);R.style.setProperty("--a",c);R.style.setProperty("--on",l>150?"#111318":"#fff")}else{R.style.removeProperty("--a");R.style.removeProperty("--on")}
+ const th=st.th||hostTheme;if(th)R.dataset.theme=th;else delete R.dataset.theme;
+ document.querySelector("main").style.zoom=st.z||1;document.body.classList.toggle("liste",st.v==="liste");
+ $("sc").value=c||"#4f46e5";$("sth").value=st.th||"";$("sz").value=st.z||"1";$("sv").value=st.v||""}
+const setS=()=>{style();try{localStorage.setItem("bali-style",JSON.stringify(st))}catch(e){}};
+for(const [id,k] of [["sc","c"],["sth","th"],["sz","z"],["sv","v"]])$(id).oninput=e=>{st[k]=e.target.value;setS()};
+$("sr").onclick=()=>{st={};setS()};
+style();
+let found=new Set();try{found=new Set(JSON.parse(localStorage.getItem("bali-eggs")||"[]"))}catch(e){}
+KEYS.push("bali-eggs");
+const EGGS=19;
+function tree(){const kids={};all.forEach(t=>{const p=t[4][t[4].length-1]||"";(kids[p]=kids[p]||[]).push(t)});
+ const go=p=>kids[p]?`<ul>${kids[p].map(t=>`<li><span class="${done.has(t[0])?"ok":t[4].every(r=>done.has(r))?"go":""}" title="${t[4].map(name).join(", ")}">${t[1]}</span>${go(t[0])}</li>`).join("")}</ul>`:"";$("tree").innerHTML=go("")}
+function journal(){const d=new Date(),days=[];for(let i=0;i<14;i++){days.push(day(d));d.setDate(d.getDate()-1)}
+ let v=new Date(),n=0;while(log[day(v)]&&log[day(v)].v){n++;v.setDate(v.getDate()-1)}
+ $("visits").textContent=`${n} jour(s) de visite d’affilée, ${Object.values(log).filter(x=>x.v).length} au total.`;
+ $("chart").innerHTML=days.slice().reverse().map(k=>`<i title="${k}" style="height:${Math.min(100,((log[k]||{}).new||[]).length*20)}%"></i>`).join("");
+ $("hist").innerHTML=days.filter(k=>log[k]).map(k=>{const x=log[k],a=[];if(x.new.length)a.push("appris : "+x.new.map(name).join(", "));if(x.train)a.push("10 min de pratique");if(x.rev)a.push("révision faite");if(x.combos)a.push(x.combos+" combo(s) réussi(s)");return `<details><summary>${k.split("-").reverse().join("/")}</summary><p>${a.join(" ; ")||"Visite du site"}</p></details>`}).join("");
+ $("eggs").textContent=`Easter eggs trouvés : ${found.size} / ${EGGS}`}
+const baseR=render;render=()=>{baseR();tree();journal()};
+const baseA=achievements;achievements=()=>{baseA();journal()};
+let combo=false;
+$("gen").onclick=()=>{let p=all.filter(t=>done.has(t[0]));const few=p.length<3;if(few)p=all.slice(0,8);p=p.slice().sort(()=>Math.random()-.5).slice(0,+$("len").value);combo=true;$("cout").textContent=p.map(t=>t[1]).join(" → ")+(few?" (coche au moins 3 tricks pour avoir des combos à toi)":"")};
+$("win").onclick=()=>{if(!combo)return;combo=false;today().combos=(today().combos||0)+1;keep();journal();boom(innerWidth/2,innerHeight/2);$("cout").textContent="Combo noté dans ton journal."};
+function secret(id,msg,fx){found.add(id);try{localStorage.setItem("bali-eggs",JSON.stringify([...found]))}catch(e){}egg(msg);if(fx)fx();journal()}
+const rain=c=>()=>{for(let i=0;i<20;i++){const e=document.createElement("i");e.className="fly";e.textContent=c;e.style.cssText=`left:${Math.random()*95}%;animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),4500)}};
+const tmp=(k,v)=>()=>{document.body.style[k]=v;setTimeout(()=>document.body.style[k]="",4000)};
+const W={papillon:["Pluie de papillons !",rain("🦋")],neige:["Il neige sur le dojo.",rain("❄️")],pizza:["Pause pizza. Lave-toi les mains avant de flipper.",rain("🍕")],matrix:["Tu vois les rollovers au ralenti.",tmp("filter","hue-rotate(120deg)")],nuit:["Qui a éteint la lumière ?",tmp("filter","brightness(.5)")],miroir:["Entraîne aussi ta main faible.",tmp("transform","scaleX(-1)")],disco:["Soirée disco.",tmp("filter","hue-rotate(260deg) saturate(2)")],nabalis:["Un connaisseur.",rain("⭐")],bonjour:["Salut, flipper !",rain("👋")],merci:["Avec plaisir.",rain("💜")],boss:["Mode boss activé.",rain("👑")],pansement:["Stock de pansements livré.",rain("🩹")],2027:["Bonne année en avance !",rain("🎉")]};
+$("q").addEventListener("input",e=>{const k=e.target.value.trim().toLowerCase();if(Object.hasOwn(W,k))secret(k,...W[k])});
+let keys="";document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;keys=(keys+" "+e.key).slice(-80);if(keys.endsWith("ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a")){keys="";secret("konami","Code légendaire !",rain("🏆"))}});
+let taps=0;document.querySelector("h1").onclick=()=>{if(++taps===7)secret("titre","Tu tapes fort sur ce titre.",rain("✨"))};
+$("logo").addEventListener("click",()=>{if(clicks===5)secret("logo","Mode zen activé. Respire, puis flippe.")});
+$("eggs").onclick=()=>secret("compteur","Tu as cliqué sur le compteur. Malin.");
+if(new Date().getHours()<5)secret("insomnie","Flipper à cette heure-ci ? Va dormir.");
+if(done.size>=8)secret("huit","8 tricks ! La boule 8 est fière de toi.");
+today().v=true;keep();
+const main=document.querySelector("main"),top$=document.querySelector(".top div");
+$("next").parentElement.id="suite";
+[main.querySelector("header"),$("suite"),$("tricks"),$("nav"),$("list"),$("arbre"),$("combo"),$("objectifs"),$("journal"),$("guide"),$("youtubeurs"),$("reglages"),$("sauvegarde"),$("reset").parentElement].forEach(x=>main.append(x));
+top$.querySelectorAll("a[href^='#']").forEach(a=>a.remove());
+const ext=top$.querySelector("a");
+for(const [h,t] of [["tricks","Tricks"],["arbre","Arbre"],["combo","Combos"],["objectifs","Objectifs"],["journal","Journal"],["guide","Guide"],["youtubeurs","YouTube"],["reglages","Réglages"],["sauvegarde","Sauvegarde"]]){const a=document.createElement("a");a.href="#"+h;a.textContent=t;top$.insertBefore(a,ext)}
+$("up").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+main.append(main.querySelector("footer"));
+render();
+</script>
+</body>
+</html>
